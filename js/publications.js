@@ -3,31 +3,42 @@
 
   const template = document.getElementById("paper-tools");
   if (!template) return;
+  const arxivBase = "https://arxiv.org/abs/";
 
   function normalize(title) {
     return title.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
   }
 
   function makeBibTeX(item, title) {
-    const type = item.closest("ol").dataset.type;
+    const { eprint, bibSource, bibYear, bibKey, primaryClass } = item.dataset;
+    const doi = item.dataset.doi || item.querySelector("a.paper-doi")?.pathname.slice(1);
+    // An arXiv link alone does not make the paper a preprint. A publication DOI
+    // takes precedence when the proceedings become available.
+    const preprint = bibSource === "arxiv" && eprint && !doi;
+    const type = preprint ? "misc" : (item.dataset.bibType || item.closest("ol").dataset.type);
     const authors = item.querySelector(".paper-authors").textContent.split(/,\s+(?:and )?/);
-    const year = item.querySelector("time").textContent;
-    const venue = item.querySelector(".paper-venue").textContent;
-    const key = authors[0].split(" ").pop() + year + title.split(/[\s:]/)[0].replace(/\W/g, "");
+    const year = preprint ? bibYear : item.querySelector("time").textContent;
+    const key = (preprint && bibKey) ||
+      authors[0].split(" ").pop() + year + title.split(/[\s:]/)[0].replace(/\W/g, "");
     const fields = {
+      // The inner braces protect title capitalization in BibTeX styles.
       title: "{" + title + "}",
-      author: authors.join(" and "),
-      [type === "article" ? "journal" : "booktitle"]: venue,
-      year: year
+      author: authors.join(" and ")
     };
-    for (const name of ["volume", "number", "pages", "doi"]) {
-      if (item.dataset[name]) fields[name] = item.dataset[name];
-    }
-    const doi = item.querySelector("a.paper-doi");
-    if (doi) fields.doi = doi.pathname.slice(1);
-    if (item.dataset.eprint) {
+    if (preprint) {
+      fields.year = year;
+      fields.eprint = eprint;
       fields.archivePrefix = "arXiv";
-      fields.eprint = item.dataset.eprint;
+      if (primaryClass) fields.primaryClass = primaryClass;
+      fields.url = arxivBase + eprint;
+    } else {
+      const venue = item.dataset.bibVenue || item.querySelector(".paper-venue").textContent;
+      fields[type === "article" ? "journal" : "booktitle"] = venue;
+      fields.year = year;
+      for (const name of ["volume", "number", "pages"]) {
+        if (item.dataset[name]) fields[name] = item.dataset[name];
+      }
+      if (doi) fields.doi = doi;
     }
     const lines = Object.entries(fields).map(([name, value]) => "  " + name + " = {" + value + "}");
     return "@" + type + "{" + key.toLowerCase() + ",\n" + lines.join(",\n") + "\n}";
@@ -107,7 +118,9 @@
     if (arxivId && /^\d{4}\.\d{4,5}(?:v\d+)?$/.test(arxivId)) {
       const arxivLink = document.createElement("a");
       arxivLink.className = "paper-resource";
-      arxivLink.href = "https://arxiv.org/abs/" + arxivId;
+      arxivLink.href = arxivBase + arxivId;
+      arxivLink.target = "_blank";
+      arxivLink.rel = "noopener noreferrer";
       arxivLink.textContent = "arxiv";
       arxivLink.title = "View abstract on arXiv";
       arxivLink.setAttribute("aria-label", "arXiv abstract for " + title);
