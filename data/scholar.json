@@ -1,8 +1,8 @@
 {
-  "citations": 139,
+  "citations": 120,
   "hindex": 6,
   "previous": {
-    "citations": 139,
+    "citations": 110,
     "hindex": 6
   },
   "updated": "2026-12-14",
@@ -12,12 +12,12 @@
     "2023": 2,
     "2024": 4,
     "2025": 30,
-    "2026": 97
+    "2026": 90
   },
   "articles": [
     {
       "title": "Causality-inspired discriminative feature learning in triple domains for gait recognition",
-      "citations": 49,
+      "citations": 42,
       "citation_id": "GDTyz2kAAAAJ:YsMSGLbcyi4C",
       "cites_id": "10190751219128021718"
     },
