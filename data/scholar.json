@@ -2,7 +2,7 @@
   "citations": 139,
   "hindex": 6,
   "previous": {
-    "citations": 125,
+    "citations": 139,
     "hindex": 6
   },
   "updated": "2026-12-14",
@@ -16,56 +16,84 @@
   },
   "articles": [
     {
-      "title": "CGTGait: Collaborative Graph and Transformer for Gait Emotion Recognition",
-      "citations": 22
+      "title": "Causality-inspired discriminative feature learning in triple domains for gait recognition",
+      "citations": 49,
+      "citation_id": "GDTyz2kAAAAJ:YsMSGLbcyi4C",
+      "cites_id": "10190751219128021718"
     },
     {
-      "title": "Causality-inspired Discriminative Feature Learning in Triple Domains for Gait Recognition",
-      "citations": 49
+      "title": "Cgtgait: Collaborative graph and transformer for gait emotion recognition",
+      "citations": 22,
+      "citation_id": "GDTyz2kAAAAJ:MXK_kJrjxJIC",
+      "cites_id": "14229391458517264070"
     },
     {
       "title": "Collaborative Spatial and Channel Attention for Structural Vibration-based Gait Recognition",
-      "citations": 12
+      "citations": 12,
+      "citation_id": "GDTyz2kAAAAJ:hqOjcs7Dif8C",
+      "cites_id": "1777056911469630566"
     },
     {
       "title": "Fourier-based adaptive counterfactual intervention for object re-identification",
-      "citations": 4
+      "citations": 4,
+      "citation_id": "GDTyz2kAAAAJ:_FxGoFyzp5QC",
+      "cites_id": "12124216084156586327"
     },
     {
-      "title": "Gait Recognition via Collaborating Discriminative and Generative Diffusion Models",
-      "citations": 10
+      "title": "Gait recognition via collaborating discriminative and generative diffusion models",
+      "citations": 10,
+      "citation_id": "GDTyz2kAAAAJ:5nxA0vEk-isC",
+      "cites_id": "3567932324832294705"
     },
     {
       "title": "GaitGS: Temporal Feature Learning in Granularity and Span Dimension for Gait Recognition",
-      "citations": 3
+      "citations": 3,
+      "citation_id": "GDTyz2kAAAAJ:2osOgNQ5qMEC",
+      "cites_id": "5344937722721673851"
     },
     {
-      "title": "HID 2021: Competition on Human Identification at a Distance 2021",
-      "citations": 13
+      "title": "Hid 2021: Competition on human identification at a distance 2021",
+      "citations": 13,
+      "citation_id": "GDTyz2kAAAAJ:u-x6o8ySG0sC",
+      "cites_id": "10741237360633732916"
+    },
+    {
+      "title": "Human Identification at a Distance: Challenges, Methods and Results on the Competition HID 2025",
+      "citations": 0,
+      "citation_id": "GDTyz2kAAAAJ:UebtZRa9Y70C"
     },
     {
       "title": "HyToF-Net: Hybrid Topology and Time-Frequency Modeling for Skeleton Micro-Action Recognition",
-      "citations": 0
+      "citations": 0,
+      "citation_id": "GDTyz2kAAAAJ:3fE2CSJIrl8C"
     },
     {
-      "title": "LiCAF: LiDAR-Camera Asymmetric Fusion for Gait Recognition",
-      "citations": 5
+      "title": "Licaf: Lidar-camera asymmetric fusion for gait recognition",
+      "citations": 5,
+      "citation_id": "GDTyz2kAAAAJ:W7OEmFMy1HYC",
+      "cites_id": "9605652446281259432"
     },
     {
       "title": "Long-Term Textual-Visual Memory for Streaming Video Understanding",
-      "citations": 0
+      "citations": 0,
+      "citation_id": "GDTyz2kAAAAJ:KlAtU1dfN6UC"
     },
     {
       "title": "MambaGait: Gait recognition approach combining explicit representation and implicit state space model",
-      "citations": 15
+      "citations": 15,
+      "citation_id": "GDTyz2kAAAAJ:WF5omc3nYNoC",
+      "cites_id": "2413576073327425905"
     },
     {
-      "title": "STP4D: Spatio-Temporal-Prompt Consistent Modeling for Text-to-4D Gaussian Splatting",
-      "citations": 6
+      "title": "Stp4d: Spatio-temporal-prompt consistent modeling for text-to-4d gaussian splatting",
+      "citations": 6,
+      "citation_id": "GDTyz2kAAAAJ:8k81kl-MbHgC",
+      "cites_id": "13800638230754676194"
     },
     {
       "title": "TDC-Gait: Tri-Domain Collaborative Representation Learning for Cross-Modality Gait Recognition",
-      "citations": 0
+      "citations": 0,
+      "citation_id": "GDTyz2kAAAAJ:kNdYIx-mwKoC"
     }
   ]
 }
