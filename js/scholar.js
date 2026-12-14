@@ -4,11 +4,9 @@
   var citations = document.getElementById("gs-citations");
   var hindex = document.getElementById("gs-hindex");
   var yearChart = document.getElementById("gs-year-chart");
-  var updated = document.getElementById("gs-updated");
   var footerYear = document.getElementById("footer-year");
-  var footerUpdated = document.getElementById("footer-updated");
 
-  function animateNumber(element, target) {
+  function animateNumber(element, previous, target) {
     var duration = 900;
     var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var startTime;
@@ -17,23 +15,25 @@
       return;
     }
 
-    if (reducedMotion) {
+    if (reducedMotion || !Number.isSafeInteger(previous) || previous < 0 || previous >= target) {
       element.textContent = target.toLocaleString("en-US");
       return;
     }
+
+    element.textContent = previous.toLocaleString("en-US");
 
     function step(timestamp) {
       var progress;
       var eased;
       var value;
 
-      if (!startTime) {
+      if (startTime === undefined) {
         startTime = timestamp;
       }
 
       progress = Math.min((timestamp - startTime) / duration, 1);
-      eased = 1 - Math.pow(1 - progress, 3);
-      value = Math.round(target * eased);
+      eased = progress * progress * (3 - 2 * progress);
+      value = Math.round(previous + (target - previous) * eased);
       element.textContent = value.toLocaleString("en-US");
 
       if (progress < 1) {
@@ -115,37 +115,110 @@
     return;
   }
 
-  fetch("./data/scholar.json", { cache: "no-store" })
-    .then(function (response) {
-      return response.ok ? response.json() : null;
-    })
-    .then(function (data) {
-      if (!data) {
+  function displayDetails(data, prior) {
+    citations.parentElement.hidden = false;
+    hindex.parentElement.hidden = false;
+    document.dispatchEvent(new CustomEvent("scholar-updated", { detail: data }));
+    if (JSON.stringify(data.years) !== JSON.stringify(prior?.years)) {
+      renderYearChart(data.years);
+    }
+  }
+
+  function displaySnapshot(data, visible, entering = true) {
+    if (data !== visible) displayDetails(data, visible);
+    // Animate only the chosen snapshot. Never rewind an already visible value
+    // when a newer revision arrives after the initial fade-in.
+    for (const [key, element] of [["citations", citations], ["hindex", hindex]]) {
+      const previous = data.previous?.[key];
+      const start = entering || previous >= visible[key] ? previous : null;
+      animateNumber(element, start, data[key]);
+    }
+  }
+
+  function validateSnapshot(snapshot) {
+    if (!snapshot || !Number.isSafeInteger(snapshot.citations) ||
+        !Number.isSafeInteger(snapshot.hindex) || snapshot.hindex < 0 ||
+        snapshot.hindex > snapshot.citations || !/^\d{4}-\d{2}-\d{2}$/.test(snapshot.updated)) {
+      return null;
+    }
+    return snapshot;
+  }
+
+  async function readSnapshot(url, signal) {
+    const response = await fetch(url, { cache: "no-store", credentials: "omit", signal });
+    return response.ok ? validateSnapshot(await response.json()) : null;
+  }
+
+  const status = document.getElementById("gs-status");
+
+  function chooseLocalSnapshot() {
+    // Browsers can block file:// pages from reading a neighboring JSON file.
+    // Let the user select the same local file without sending it anywhere.
+    const button = document.getElementById("gs-load");
+    const input = document.getElementById("gs-file");
+    button.hidden = false;
+    button.addEventListener("click", () => input.click());
+    input.addEventListener("change", async () => {
+      const file = input.files[0];
+      if (!file) return;
+      input.value = "";
+      let data;
+      try {
+        data = validateSnapshot(JSON.parse(await file.text()));
+      } catch {
+        data = null;
+      }
+      if (!data || !Array.isArray(data.articles)) {
+        status.textContent = "Could not load statistics. Choose data/scholar.json.";
+        return;
+      }
+      status.textContent = "";
+      button.hidden = true;
+      displaySnapshot(data);
+    });
+  }
+
+  async function refresh() {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 3000);
+    const started = Date.now();
+    let visible;
+    // On Pages, show the first valid copy while checking the other revision.
+    function preview(data) {
+      if (data && !visible) {
+        visible = data;
+        citations.textContent = data.citations.toLocaleString("en-US");
+        hindex.textContent = data.hindex.toLocaleString("en-US");
+        displayDetails(data);
+      }
+      return data;
+    }
+
+    try {
+      const read = url => readSnapshot(url, controller.signal).catch(() => null);
+      const path = "data/scholar.json";
+      const local = read("./" + path);
+      if (location.hostname !== "haijun-xiong.github.io") {
+        const data = await local;
+        if (data) displaySnapshot(data);
+        else if (location.protocol === "file:") chooseLocalSnapshot();
+        else status.textContent = "Citation data unavailable.";
         return;
       }
 
-      if (Number.isFinite(Number(data.citations))) {
-        animateNumber(citations, Number(data.citations));
-      }
-      if (Number.isFinite(Number(data.hindex))) {
-        animateNumber(hindex, Number(data.hindex));
-      }
-      renderYearChart(data.years);
-      if (updated && data.updated) {
-        updated.textContent = "Updated " + data.updated;
-      }
-      if (footerUpdated && data.updated) {
-        var updatedDate = new Date(data.updated + "T00:00:00Z");
-        footerUpdated.textContent = updatedDate.toLocaleDateString("en-US", {
-          month: "long",
-          timeZone: "UTC",
-          year: "numeric"
-        });
-      }
-    })
-    .catch(function () {
-      // Keep the values embedded in index.html when the JSON cannot be loaded.
-      animateNumber(citations, Number(citations.textContent.replace(/,/g, "")));
-      animateNumber(hindex, Number(hindex.textContent.replace(/,/g, "")));
-    });
+      // A weekly bot commit may be ahead of the published copy of this file.
+      const url = "https://raw.githubusercontent.com/Haijun-Xiong/Haijun-Xiong.github.io/main/" + path;
+      const [published, latest] = await Promise.all([
+        local.then(preview),
+        read(url).then(data => Array.isArray(data?.articles) && data.articles.length ? data : null).then(preview)
+      ]);
+      const data = latest && (!published || latest.updated >= published.updated) ? latest : published;
+      if (data) displaySnapshot(data, visible, Date.now() - started < 180);
+      else status.textContent = "Citation data unavailable.";
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  refresh();
 })();

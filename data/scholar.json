@@ -1,6 +1,10 @@
 {
   "citations": 139,
   "hindex": 6,
+  "previous": {
+    "citations": 125,
+    "hindex": 6
+  },
   "updated": "2026-12-14",
   "profile": "https://scholar.google.com/citations?hl=en&user=GDTyz2kAAAAJ",
   "years": {
@@ -9,5 +13,59 @@
     "2024": 4,
     "2025": 30,
     "2026": 97
-  }
+  },
+  "articles": [
+    {
+      "title": "CGTGait: Collaborative Graph and Transformer for Gait Emotion Recognition",
+      "citations": 22
+    },
+    {
+      "title": "Causality-inspired Discriminative Feature Learning in Triple Domains for Gait Recognition",
+      "citations": 49
+    },
+    {
+      "title": "Collaborative Spatial and Channel Attention for Structural Vibration-based Gait Recognition",
+      "citations": 12
+    },
+    {
+      "title": "Fourier-based adaptive counterfactual intervention for object re-identification",
+      "citations": 4
+    },
+    {
+      "title": "Gait Recognition via Collaborating Discriminative and Generative Diffusion Models",
+      "citations": 10
+    },
+    {
+      "title": "GaitGS: Temporal Feature Learning in Granularity and Span Dimension for Gait Recognition",
+      "citations": 3
+    },
+    {
+      "title": "HID 2021: Competition on Human Identification at a Distance 2021",
+      "citations": 13
+    },
+    {
+      "title": "HyToF-Net: Hybrid Topology and Time-Frequency Modeling for Skeleton Micro-Action Recognition",
+      "citations": 0
+    },
+    {
+      "title": "LiCAF: LiDAR-Camera Asymmetric Fusion for Gait Recognition",
+      "citations": 5
+    },
+    {
+      "title": "Long-Term Textual-Visual Memory for Streaming Video Understanding",
+      "citations": 0
+    },
+    {
+      "title": "MambaGait: Gait recognition approach combining explicit representation and implicit state space model",
+      "citations": 15
+    },
+    {
+      "title": "STP4D: Spatio-Temporal-Prompt Consistent Modeling for Text-to-4D Gaussian Splatting",
+      "citations": 6
+    },
+    {
+      "title": "TDC-Gait: Tri-Domain Collaborative Representation Learning for Cross-Modality Gait Recognition",
+      "citations": 0
+    }
+  ]
 }

@@ -1,6 +1,11 @@
 name: Update Google Scholar stats
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/update_scholar.py"
+      - ".github/workflows/scholar.yml"
   schedule:
     # Every Monday at 00:17 Beijing time (Sunday 16:17 UTC).
     - cron: "17 16 * * 0"
@@ -24,10 +29,6 @@ jobs:
     steps:
       - name: Check out the website
         uses: actions/checkout@v4
-
-      - name: Install dependencies
-        run: |
-          pip install requests
 
       - name: Fetch Google Scholar statistics via SerpAPI
         run: |

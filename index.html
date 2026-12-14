@@ -1,12 +1,22 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="./assets/logo.png">
-	<title>Haijun Xiong (熊海军)</title>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haijun Xiong (熊海军)</title>
+    <meta name="description" content="Haijun Xiong (熊海军), Ph.D. candidate at HUST. Research and publications on video understanding, gait recognition and human-centered computer vision.">
+    <link rel="canonical" href="https://haijun-xiong.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Haijun Xiong (熊海军)">
+    <meta property="og:description" content="Research and publications on video understanding, gait recognition and human-centered computer vision at HUST.">
+    <meta property="og:url" content="https://haijun-xiong.github.io/">
+    <meta property="og:image" content="https://haijun-xiong.github.io/assets/20240719.jpg">
+    <meta property="og:image:alt" content="Haijun Xiong">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="./assets/favicon.png">
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/fonts.css">
+    <script src="./js/publications.js" defer></script>
     <script src="./js/scholar.js" defer></script>
 </head>
 
@@ -17,7 +27,7 @@
             <p class="profile-affiliation"><strong>Ph.D. Candidate</strong> · Huazhong University of Science &amp; Technology · EIC</p>
             <a class="profile-cv" href="./pdf/xiong_CV.pdf">View CV <span aria-hidden="true">→</span></a>
         </div>
-        <img class="profile-photo" src="./assets/20240719.jpg" alt="Haijun Xiong">
+        <img class="profile-photo" src="./assets/profile.webp" width="148" height="148" alt="Haijun Xiong">
     </header>
 
     <main>
@@ -27,16 +37,19 @@
         I am a <strong>Ph.D. candidate</strong> in the <a href="http://eic.hust.edu.cn">School of Electronic Information and Communications (EIC)</a> at <a href="http://hust.edu.cn">Huazhong University of Science &amp; Technology (HUST)</a>. I received my B.E. in Electronic and Information Engineering from HUST in 2022.
     </p>
     <p>
-        My research interests broadly span <strong>Computer Vision</strong> and <strong>Deep Learning</strong>, including <strong>MLLM-based video understanding</strong>, <strong>Gait recognition</strong>, <strong>Human-centered vision</strong>, <strong>Fine-grained recognition</strong>, and <strong>Representation learning</strong>.
+        My research interests lie in <strong>computer vision</strong> and <strong>multimodal learning</strong>. I am currently interested in <strong>multimodal large language models (MLLMs)</strong> and <strong>video understanding</strong>. My research also covers <strong>human-centered vision</strong>, including gait recognition, fine-grained recognition, and visual representation learning.
     </p>
     <p>
         <strong>Email:</strong> <a href="mailto:xionghj@hust.edu.cn">xionghj@hust.edu.cn</a>
     </p>
     <p class="scholar-stats">
         <a href="https://scholar.google.com/citations?user=GDTyz2kAAAAJ&amp;hl=en">Google Scholar</a>
-        <span>Citations <strong id="gs-citations">78</strong></span>
-        <span>h-index <strong id="gs-hindex">4</strong></span>
+        <span hidden>Citations <strong id="gs-citations"></strong></span>
+        <span hidden>h-index <strong id="gs-hindex"></strong></span>
         <span id="gs-year-chart" class="gs-year-chart" aria-label="Citations per year"></span>
+        <button type="button" id="gs-load" hidden>Load data/scholar.json</button>
+        <input type="file" id="gs-file" accept=".json,application/json" hidden>
+        <small id="gs-status" role="status"></small>
     </p>
     </section>
 
@@ -76,42 +89,95 @@
         </div>
     </section>
 
-    <section class="content-card page-section">
-    <h1>Publications</h1>
+    <section class="content-card page-section publications" id="publications">
+    <div class="publications-heading">
+        <h1>Publications</h1>
+        <span id="paper-citations-source"></span>
+    </div>
+    <template id="paper-tools">
+        <span class="paper-tools">
+            <a class="paper-citations" target="_blank" rel="noopener noreferrer">
+                <span>cited by</span><span class="paper-count"></span>
+            </a>
+            <span class="paper-bib">
+                <button type="button" class="bib-toggle" aria-expanded="false">bib</button>
+                <button type="button" class="bib-copy" title="Copy BibTeX">
+                    <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <rect x="5.5" y="5.5" width="8.5" height="9" rx="1.3"/>
+                        <path d="M3.5 11H2.8A1.3 1.3 0 0 1 1.5 9.7V2.8a1.3 1.3 0 0 1 1.3-1.3h6.4a1.3 1.3 0 0 1 1.3 1.3v.7"/>
+                    </svg>
+                </button>
+            </span>
+            <span class="bib-status" role="status"></span>
+        </span>
+    </template>
     <h2>Journals</h2>
-        <ol>
+        <ol data-type="article">
             <li>
-                <p>J. Zhou, <strong>H. Xiong</strong>, X. Wang, W. Liu, and B. Feng,  &ldquo;<a href="https://ieeexplore.ieee.org/abstract/document/11806857">HyToF-Net: Hybrid Topology and Time-Frequency Modeling for Skeleton Micro-Action Recognition</a>&rdquo;, <em>IEEE Transactions on Multimedia</em>, 2026. </p>
+                <p><span class="paper-authors">Junjie Zhou, <strong>Haijun Xiong</strong>, Xinggang Wang, Wenyu Liu, and Bin Feng</span>.
+                    &ldquo;<span class="paper-title">HyToF-Net: Hybrid Topology and Time-Frequency Modeling for Skeleton Micro-Action Recognition</span>&rdquo;.
+                    <span class="paper-venue">IEEE Transactions on Multimedia</span> (<abbr>TMM</abbr>) <time>2026</time>.
+                    <a class="paper-doi" href="https://doi.org/10.1109/TMM.2026.3755549">DOI:&nbsp;10.1109/TMM.2026.3755549</a></p>
             </li>
-            <li>
-                <p><strong>H. Xiong</strong>, B. Feng, B. Wang, X. Wang, and W. Liu, &ldquo;<a href="https://doi.org/10.1016/j.neunet.2025.108213">Fourier-based adaptive counterfactual intervention for object re-identification</a>&rdquo;, <em>Neural Networks</em>, 2026. </p>
+            <li data-pages="108213" data-volume="195">
+                <p><span class="paper-authors"><strong>Haijun Xiong</strong>, Bin Feng, Bang Wang, Xinggang Wang, and Wenyu Liu</span>.
+                    &ldquo;<span class="paper-title">Fourier-based adaptive counterfactual intervention for object re-identification</span>&rdquo;.
+                    <span class="paper-venue">Neural Networks</span> (<abbr>NN</abbr>) <time>2026</time>.
+                    <a class="paper-doi" href="https://doi.org/10.1016/j.neunet.2025.108213">DOI:&nbsp;10.1016/j.neunet.2025.108213</a></p>
             </li>
-            <li>
-                <p><strong>H. Xiong</strong>, B. Feng, B. Wang, X. Wang, and W. Liu, &ldquo;<a href="https://doi.org/10.1016/j.imavis.2025.105597">MambaGait: Gait recognition approach combining explicit representation and implicit state space model</a>&rdquo;, <em>Image and Vision Computing</em>, 2025. </p>
+            <li data-pages="105597" data-volume="161">
+                <p><span class="paper-authors"><strong>Haijun Xiong</strong>, Bin Feng, Bang Wang, Xinggang Wang, and Wenyu Liu</span>.
+                    &ldquo;<span class="paper-title">MambaGait: Gait recognition approach combining explicit representation and implicit state space model</span>&rdquo;.
+                    <span class="paper-venue">Image and Vision Computing</span> (<abbr>IVC</abbr>) <time>2025</time>.
+                    <a class="paper-doi" href="https://doi.org/10.1016/j.imavis.2025.105597">DOI:&nbsp;10.1016/j.imavis.2025.105597</a></p>
             </li>
         </ol>
     <h2>Conferences</h2>
-        <ol>
-            <li>
-                <p><strong>H. Xiong</strong>, B. Feng, B. Wang, X. Wang, and W. Liu, &ldquo;<a href="https://ojs.aaai.org/index.php/AAAI/article/view/38096">Gait Recognition via Collaborating Discriminative and Generative Diffusion Models</a>&rdquo;. <em>AAAI</em> 2026.</p>
+        <ol data-type="inproceedings">
+            <li data-eprint="2612.12581">
+                <p><span class="paper-authors"><strong>Haijun Xiong</strong>, Junjie Zhou, Hao Wang, Minghui Liao, Ya-Qi Yu, Wenyu Liu, and Bin Feng</span>.
+                    &ldquo;<a class="paper-title" href="https://arxiv.org/abs/2612.12581">Long-Term Textual-Visual Memory for Streaming Video Understanding</a>&rdquo;.
+                    <span class="paper-venue">AAAI Conference on Artificial Intelligence</span> (<abbr>AAAI</abbr>) <time>2027</time>.</p>
             </li>
-            <li>
-                <p>J. Zhou, <strong>H. Xiong</strong>, J. Lu, Z. Lin, and B. Feng, &ldquo;<a href="https://ieeexplore.ieee.org/abstract/document/11411435">CGTGait: Collaborative Graph and Transformer for Gait Emotion Recognition</a>&rdquo;. <em>IJCB</em> 2025 (<strong>Oral</strong>).</p>
+            <li data-doi="10.1109/IJCB69177.2026.11801766" data-pages="1--10">
+                <p><span class="paper-authors">Nuo Liu, Junjie Zhou, <strong>Haijun Xiong</strong>, Bin Feng, and Wenyu Liu</span>.
+                    &ldquo;<a class="paper-title" href="https://ieeexplore.ieee.org/document/11801766/">TDC-Gait: Tri-Domain Collaborative Representation Learning for Cross-Modality Gait Recognition</a>&rdquo;.
+                    <span class="paper-venue">IEEE International Joint Conference on Biometrics</span> (<abbr>IJCB</abbr>) <time>2026</time>.</p>
             </li>
-            <li>
-                <p>J. Lu, <strong>H. Xiong</strong>, J. Zhou, Z. Lin, and B. Feng, &ldquo;<a href="https://ieeexplore.ieee.org/abstract/document/11410963">Collaborative Spatial and Channel Attention for Structural Vibration-based Gait Recognition</a>&rdquo;. <em>IJCB</em> 2025.</p>
+            <li data-doi="10.1609/aaai.v40i13.38096" data-pages="11169--11177" data-volume="40" data-number="13" data-eprint="2511.06245">
+                <p><span class="paper-authors"><strong>Haijun Xiong</strong>, Bin Feng, Bang Wang, Xinggang Wang, and Wenyu Liu</span>.
+                    &ldquo;<a class="paper-title" href="https://ojs.aaai.org/index.php/AAAI/article/view/38096">Gait Recognition via Collaborating Discriminative and Generative Diffusion Models</a>&rdquo;.
+                    <span class="paper-venue">AAAI Conference on Artificial Intelligence</span> (<abbr>AAAI</abbr>) <time>2026</time>.</p>
             </li>
-            <li>
-                <p>Y. Deng, <strong>H. Xiong</strong>, B. Feng, X. Wang, and W. Liu, &ldquo;<a href="https://ieeexplore.ieee.org/document/11209788/">STP4D: Spatio-Temporal-Prompt Consistent Modeling for Text-to-4D Gaussian Splatting</a>&rdquo;. <em>ICME</em> 2025.</p>
+            <li data-doi="10.1109/IJCB65343.2025.11411435" data-pages="1--11" data-eprint="2509.16623">
+                <p><span class="paper-authors">Junjie Zhou, <strong>Haijun Xiong</strong>, Junhao Lu, Ziyu Lin, and Bin Feng</span>.
+                    &ldquo;<a class="paper-title" href="https://ieeexplore.ieee.org/abstract/document/11411435">CGTGait: Collaborative Graph and Transformer for Gait Emotion Recognition</a>&rdquo;.
+                    <span class="paper-venue">IEEE International Joint Conference on Biometrics</span> (<abbr>IJCB</abbr>) <time>2025</time> (<strong>Oral</strong>).</p>
             </li>
-            <li>
-                <p><strong>H. Xiong</strong>, B. Feng, X. Wang, and W. Liu, &ldquo;<a href="https://link.springer.com/chapter/10.1007/978-3-031-72949-2_15">Causality-inspired Discriminative Feature Learning in Triple Domains for Gait Recognition</a>&rdquo;. <em>ECCV</em> 2024. </p>
+            <li data-doi="10.1109/IJCB65343.2025.11410963" data-pages="1--11">
+                <p><span class="paper-authors">Junhao Lu, <strong>Haijun Xiong</strong>, Junjie Zhou, Ziyu Lin, and Bin Feng</span>.
+                    &ldquo;<a class="paper-title" href="https://ieeexplore.ieee.org/abstract/document/11410963">Collaborative Spatial and Channel Attention for Structural Vibration-based Gait Recognition</a>&rdquo;.
+                    <span class="paper-venue">IEEE International Joint Conference on Biometrics</span> (<abbr>IJCB</abbr>) <time>2025</time>.</p>
             </li>
-            <li>
-                <p><strong>H. Xiong</strong>, Y. Deng, B. Feng, X. Wang, and W. Liu, &ldquo;<a href=https://ieeexplore.ieee.org/abstract/document/10647578>GaitGS: Temporal Feature Learning in Granularity and Span Dimension for Gait Recognition</a>&rdquo;. <em>ICIP</em> 2024. </p>
+            <li data-doi="10.1109/ICME59968.2025.11209788" data-pages="1--6" data-eprint="2504.18318">
+                <p><span class="paper-authors">Yunze Deng, <strong>Haijun Xiong</strong>, Bin Feng, Xinggang Wang, and Wenyu Liu</span>.
+                    &ldquo;<a class="paper-title" href="https://ieeexplore.ieee.org/document/11209788/">STP4D: Spatio-Temporal-Prompt Consistent Modeling for Text-to-4D Gaussian Splatting</a>&rdquo;.
+                    <span class="paper-venue">IEEE International Conference on Multimedia and Expo</span> (<abbr>ICME</abbr>) <time>2025</time>.</p>
             </li>
-            <li>
-                <p> Y. Deng, <strong>H. Xiong</strong>, and B. Feng, &ldquo;<a href=https://ieeexplore.ieee.org/document/10647273>LiCAF: LiDAR-Camera Asymmetric Fusion for Gait Recognition</a>&rdquo;. <em>ICIP</em> 2024. </p>
+            <li data-doi="10.1007/978-3-031-72949-2_15" data-pages="251--270" data-eprint="2407.12519">
+                <p><span class="paper-authors"><strong>Haijun Xiong</strong>, Bin Feng, Xinggang Wang, and Wenyu Liu</span>.
+                    &ldquo;<a class="paper-title" href="https://link.springer.com/chapter/10.1007/978-3-031-72949-2_15">Causality-inspired Discriminative Feature Learning in Triple Domains for Gait Recognition</a>&rdquo;.
+                    <span class="paper-venue">European Conference on Computer Vision</span> (<abbr>ECCV</abbr>) <time>2024</time>.</p>
+            </li>
+            <li data-doi="10.1109/ICIP51287.2024.10647578" data-pages="2410--2416" data-eprint="2305.19700">
+                <p><span class="paper-authors"><strong>Haijun Xiong</strong>, Yunze Deng, Bin Feng, Xinggang Wang, and Wenyu Liu</span>.
+                    &ldquo;<a class="paper-title" href="https://ieeexplore.ieee.org/abstract/document/10647578">GaitGS: Temporal Feature Learning in Granularity and Span Dimension for Gait Recognition</a>&rdquo;.
+                    <span class="paper-venue">IEEE International Conference on Image Processing</span> (<abbr>ICIP</abbr>) <time>2024</time>.</p>
+            </li>
+            <li data-doi="10.1109/ICIP51287.2024.10647273" data-pages="2424--2430" data-eprint="2406.12355">
+                <p><span class="paper-authors">Yunze Deng, <strong>Haijun Xiong</strong>, and Bin Feng</span>.
+                    &ldquo;<a class="paper-title" href="https://ieeexplore.ieee.org/document/10647273">LiCAF: LiDAR-Camera Asymmetric Fusion for Gait Recognition</a>&rdquo;.
+                    <span class="paper-venue">IEEE International Conference on Image Processing</span> (<abbr>ICIP</abbr>) <time>2024</time>.</p>
             </li>
         </ol>
 
@@ -124,15 +190,16 @@
                 <p>Invited talk on &ldquo;2nd Seminar on Gait&rdquo;. See <a href=./pdf/pre/2nd_gait_seminar.pdf>slides</a></p>
             </li>
             <li>
-                <p>Invited talk on &ldquo;HID 2021: Competition on Human Identification at a Distance 2021&rdquo; at <a href=http://hid2021.iapr-tc4.org>International Joint Conference on Biometrics (IJCB)</a></em>, Shenzhen, China, 2021. See <a href=./pdf/pre/talk_xiong_IJCB2021.pdf>slides</a></p>
+                <p>Invited talk on &ldquo;HID 2021: Competition on Human Identification at a Distance 2021&rdquo; at <a href=http://hid2021.iapr-tc4.org>International Joint Conference on Biometrics (IJCB)</a>, Shenzhen, China, 2021. See <a href=./pdf/pre/talk_xiong_IJCB2021.pdf>slides</a></p>
             </li>
     </ul>
     </section>
 
     <div class="visitor-map">
-        <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=AXqM-yC69iHBX-3vj-DXeqzXp2DSlPzZCHMnaSwukfQ&cl=ffffff&w=a"></script>
+        <script defer id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=AXqM-yC69iHBX-3vj-DXeqzXp2DSlPzZCHMnaSwukfQ&amp;cl=ffffff&amp;w=a"></script>
     </div>
     </main>
 
-    <footer class="bottombar" role="contentinfo">© <span id="footer-year">2026</span> Haijun Xiong · Last updated: <span id="footer-updated">August 2026</span></footer>
+    <footer class="bottombar" role="contentinfo">© <span id="footer-year">2026</span> Haijun Xiong · Site updated <time datetime="2026-12">December 2026</time></footer>
 </body>
+</html>
