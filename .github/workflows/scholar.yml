@@ -2,8 +2,8 @@ name: Update Google Scholar stats
 
 on:
   schedule:
-    # Every Monday at 00:01 Beijing time (Sunday 16:01 UTC).
-    - cron: "1 16 * * 0"
+    # Every Monday at 00:17 Beijing time (Sunday 16:17 UTC).
+    - cron: "17 16 * * 0"
   workflow_dispatch:
 
 permissions:
