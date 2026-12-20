@@ -1,18 +1,18 @@
 {
-  "citations": 139,
+  "citations": 145,
   "hindex": 6,
   "previous": {
-    "citations": 120,
+    "citations": 139,
     "hindex": 6
   },
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "profile": "https://scholar.google.com/citations?hl=en&user=GDTyz2kAAAAJ",
   "years": {
     "2022": 6,
     "2023": 2,
     "2024": 4,
-    "2025": 30,
-    "2026": 97
+    "2025": 28,
+    "2026": 103
   },
   "articles": [
     {
@@ -23,13 +23,13 @@
     },
     {
       "title": "Cgtgait: Collaborative graph and transformer for gait emotion recognition",
-      "citations": 22,
+      "citations": 24,
       "citation_id": "GDTyz2kAAAAJ:MXK_kJrjxJIC",
       "cites_id": "14229391458517264070"
     },
     {
       "title": "Collaborative Spatial and Channel Attention for Structural Vibration-based Gait Recognition",
-      "citations": 12,
+      "citations": 13,
       "citation_id": "GDTyz2kAAAAJ:hqOjcs7Dif8C",
       "cites_id": "1777056911469630566"
     },
@@ -41,7 +41,7 @@
     },
     {
       "title": "Gait recognition via collaborating discriminative and generative diffusion models",
-      "citations": 10,
+      "citations": 11,
       "citation_id": "GDTyz2kAAAAJ:5nxA0vEk-isC",
       "cites_id": "3567932324832294705"
     },
@@ -59,8 +59,9 @@
     },
     {
       "title": "Human Identification at a Distance: Challenges, Methods and Results on the Competition HID 2025",
-      "citations": 0,
-      "citation_id": "GDTyz2kAAAAJ:UebtZRa9Y70C"
+      "citations": 1,
+      "citation_id": "GDTyz2kAAAAJ:UebtZRa9Y70C",
+      "cites_id": "1799603999356575725"
     },
     {
       "title": "HyToF-Net: Hybrid Topology and Time-Frequency Modeling for Skeleton Micro-Action Recognition",
@@ -80,7 +81,7 @@
     },
     {
       "title": "MambaGait: Gait recognition approach combining explicit representation and implicit state space model",
-      "citations": 15,
+      "citations": 16,
       "citation_id": "GDTyz2kAAAAJ:WF5omc3nYNoC",
       "cites_id": "2413576073327425905"
     },
