@@ -1,29 +1,29 @@
 {
-  "citations": 145,
-  "hindex": 6,
+  "citations": 150,
+  "hindex": 7,
   "previous": {
-    "citations": 139,
+    "citations": 145,
     "hindex": 6
   },
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "profile": "https://scholar.google.com/citations?hl=en&user=GDTyz2kAAAAJ",
   "years": {
     "2022": 6,
     "2023": 2,
     "2024": 4,
     "2025": 28,
-    "2026": 103
+    "2026": 105
   },
   "articles": [
     {
       "title": "Causality-inspired discriminative feature learning in triple domains for gait recognition",
-      "citations": 49,
+      "citations": 50,
       "citation_id": "GDTyz2kAAAAJ:YsMSGLbcyi4C",
       "cites_id": "10190751219128021718"
     },
     {
       "title": "Cgtgait: Collaborative graph and transformer for gait emotion recognition",
-      "citations": 24,
+      "citations": 25,
       "citation_id": "GDTyz2kAAAAJ:MXK_kJrjxJIC",
       "cites_id": "14229391458517264070"
     },
@@ -41,7 +41,7 @@
     },
     {
       "title": "Gait recognition via collaborating discriminative and generative diffusion models",
-      "citations": 11,
+      "citations": 13,
       "citation_id": "GDTyz2kAAAAJ:5nxA0vEk-isC",
       "cites_id": "3567932324832294705"
     },
@@ -87,7 +87,7 @@
     },
     {
       "title": "Stp4d: Spatio-temporal-prompt consistent modeling for text-to-4d gaussian splatting",
-      "citations": 6,
+      "citations": 7,
       "citation_id": "GDTyz2kAAAAJ:8k81kl-MbHgC",
       "cites_id": "13800638230754676194"
     },
