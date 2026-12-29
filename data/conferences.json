@@ -1,0 +1,109 @@
+[
+  {
+    "title": "Long-Term Textual-Visual Memory for Streaming Video Understanding",
+    "authors": ["Haijun Xiong", "Junjie Zhou", "Hao Wang", "Minghui Liao", "Ya-Qi Yu", "Wenyu Liu", "Bin Feng"],
+    "venue": "AAAI Conference on Artificial Intelligence",
+    "abbr": "AAAI",
+    "year": 2027,
+    "arxiv": "2612.12581",
+    "bibtex": {
+      "source": "arxiv",
+      "year": 2026,
+      "key": "xiong2026longterm",
+      "primaryClass": "cs.CV"
+    }
+  },
+  {
+    "title": "TDC-Gait: Tri-Domain Collaborative Representation Learning for Cross-Modality Gait Recognition",
+    "authors": ["Nuo Liu", "Junjie Zhou", "Haijun Xiong", "Bin Feng", "Wenyu Liu"],
+    "venue": "IEEE International Joint Conference on Biometrics",
+    "abbr": "IJCB",
+    "year": 2026,
+    "url": "https://ieeexplore.ieee.org/document/11801766/",
+    "doi": "10.1109/IJCB69177.2026.11801766",
+    "pages": "1--10"
+  },
+  {
+    "title": "Gait Recognition via Collaborating Discriminative and Generative Diffusion Models",
+    "authors": ["Haijun Xiong", "Bin Feng", "Bang Wang", "Xinggang Wang", "Wenyu Liu"],
+    "venue": "AAAI Conference on Artificial Intelligence",
+    "abbr": "AAAI",
+    "year": 2026,
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/view/38096",
+    "doi": "10.1609/aaai.v40i13.38096",
+    "volume": "40",
+    "number": "13",
+    "pages": "11169--11177",
+    "arxiv": "2511.06245",
+    "bibtex": {
+      "type": "article",
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+    }
+  },
+  {
+    "title": "CGTGait: Collaborative Graph and Transformer for Gait Emotion Recognition",
+    "authors": ["Junjie Zhou", "Haijun Xiong", "Junhao Lu", "Ziyu Lin", "Bin Feng"],
+    "venue": "IEEE International Joint Conference on Biometrics",
+    "abbr": "IJCB",
+    "year": 2025,
+    "url": "https://ieeexplore.ieee.org/abstract/document/11411435",
+    "doi": "10.1109/IJCB65343.2025.11411435",
+    "pages": "1--11",
+    "arxiv": "2509.16623",
+    "note": "Oral"
+  },
+  {
+    "title": "Collaborative Spatial and Channel Attention for Structural Vibration-based Gait Recognition",
+    "authors": ["Junhao Lu", "Haijun Xiong", "Junjie Zhou", "Ziyu Lin", "Bin Feng"],
+    "venue": "IEEE International Joint Conference on Biometrics",
+    "abbr": "IJCB",
+    "year": 2025,
+    "url": "https://ieeexplore.ieee.org/abstract/document/11410963",
+    "doi": "10.1109/IJCB65343.2025.11410963",
+    "pages": "1--11"
+  },
+  {
+    "title": "STP4D: Spatio-Temporal-Prompt Consistent Modeling for Text-to-4D Gaussian Splatting",
+    "authors": ["Yunze Deng", "Haijun Xiong", "Bin Feng", "Xinggang Wang", "Wenyu Liu"],
+    "venue": "IEEE International Conference on Multimedia and Expo",
+    "abbr": "ICME",
+    "year": 2025,
+    "url": "https://ieeexplore.ieee.org/document/11209788/",
+    "doi": "10.1109/ICME59968.2025.11209788",
+    "pages": "1--6",
+    "arxiv": "2504.18318"
+  },
+  {
+    "title": "Causality-inspired Discriminative Feature Learning in Triple Domains for Gait Recognition",
+    "authors": ["Haijun Xiong", "Bin Feng", "Xinggang Wang", "Wenyu Liu"],
+    "venue": "European Conference on Computer Vision",
+    "abbr": "ECCV",
+    "year": 2024,
+    "url": "https://link.springer.com/chapter/10.1007/978-3-031-72949-2_15",
+    "doi": "10.1007/978-3-031-72949-2_15",
+    "pages": "251--270",
+    "arxiv": "2407.12519"
+  },
+  {
+    "title": "GaitGS: Temporal Feature Learning in Granularity and Span Dimension for Gait Recognition",
+    "authors": ["Haijun Xiong", "Yunze Deng", "Bin Feng", "Xinggang Wang", "Wenyu Liu"],
+    "venue": "IEEE International Conference on Image Processing",
+    "abbr": "ICIP",
+    "year": 2024,
+    "url": "https://ieeexplore.ieee.org/abstract/document/10647578",
+    "doi": "10.1109/ICIP51287.2024.10647578",
+    "pages": "2410--2416",
+    "arxiv": "2305.19700"
+  },
+  {
+    "title": "LiCAF: LiDAR-Camera Asymmetric Fusion for Gait Recognition",
+    "authors": ["Yunze Deng", "Haijun Xiong", "Bin Feng"],
+    "venue": "IEEE International Conference on Image Processing",
+    "abbr": "ICIP",
+    "year": 2024,
+    "url": "https://ieeexplore.ieee.org/document/10647273",
+    "doi": "10.1109/ICIP51287.2024.10647273",
+    "pages": "2424--2430",
+    "arxiv": "2406.12355"
+  }
+]

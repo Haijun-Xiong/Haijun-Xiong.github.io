@@ -1,0 +1,32 @@
+[
+  {
+    "title": "HyToF-Net: Hybrid Topology and Time-Frequency Modeling for Skeleton Micro-Action Recognition",
+    "authors": ["Junjie Zhou", "Haijun Xiong", "Xinggang Wang", "Wenyu Liu", "Bin Feng"],
+    "venue": "IEEE Transactions on Multimedia",
+    "abbr": "TMM",
+    "year": 2026,
+    "doi": "10.1109/TMM.2026.3755549",
+    "volume": "28",
+    "pages": "19380-19392"
+  },
+  {
+    "title": "Fourier-based adaptive counterfactual intervention for object re-identification",
+    "authors": ["Haijun Xiong", "Bin Feng", "Bang Wang", "Xinggang Wang", "Wenyu Liu"],
+    "venue": "Neural Networks",
+    "abbr": "NN",
+    "year": 2026,
+    "doi": "10.1016/j.neunet.2025.108213",
+    "volume": "195",
+    "pages": "108213"
+  },
+  {
+    "title": "MambaGait: Gait recognition approach combining explicit representation and implicit state space model",
+    "authors": ["Haijun Xiong", "Bin Feng", "Bang Wang", "Xinggang Wang", "Wenyu Liu"],
+    "venue": "Image and Vision Computing",
+    "abbr": "IVC",
+    "year": 2025,
+    "doi": "10.1016/j.imavis.2025.105597",
+    "volume": "161",
+    "pages": "105597"
+  }
+]

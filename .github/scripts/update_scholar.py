@@ -18,7 +18,7 @@ from pathlib import Path
 
 AUTHOR_ID = "GDTyz2kAAAAJ"
 API_URL = "https://serpapi.com/search.json"
-OUTPUT = Path(__file__).resolve().parents[1] / "data" / "scholar.json"
+OUTPUT = Path(__file__).resolve().parents[2] / "data" / "scholar.json"
 PROFILE_URL = f"https://scholar.google.com/citations?hl=en&user={AUTHOR_ID}"
 BEIJING_TIME = dt.timezone(dt.timedelta(hours=8))
 
@@ -137,7 +137,7 @@ def collect_articles(page: dict, api_key: str, *, fresh: bool = False) -> list[d
 
 
 def title_key(title: str) -> str:
-    # Keep this equivalent to normalize() in js/publications.js.
+    # Keep this equivalent to normalize() in assets/frontend/publications.js.
     name = unicodedata.normalize("NFKC", title).lower()
     return "".join(char for char in name if char.isalnum())
 

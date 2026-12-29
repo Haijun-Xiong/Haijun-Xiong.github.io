@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "tools/update_scholar.py"
+      - ".github/scripts/update_scholar.py"
       - ".github/workflows/scholar.yml"
   schedule:
     # Every Monday at 00:17 Beijing time (Sunday 16:17 UTC).
@@ -32,7 +32,7 @@ jobs:
 
       - name: Fetch Google Scholar statistics via SerpAPI
         run: |
-          python3 tools/update_scholar.py
+          python3 .github/scripts/update_scholar.py
 
       - name: Commit changed statistics
         run: |

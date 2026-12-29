@@ -32,6 +32,11 @@ body {
   letter-spacing: 0.005em;
 }
 
+code {
+  font-family: "Lucida Console", Monaco, monospace;
+  font-size: 85%;
+}
+
 a {
   color: var(--blue);
   text-decoration: none;
@@ -439,7 +444,8 @@ li a {
   color: var(--amber);
 }
 
-#gs-load {
+#gs-load,
+#publications-local button {
   padding: 0.28rem 0.75rem;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
